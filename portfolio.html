@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | The Admin Media Concept</title>
+  <meta name="description" content="Explore our portfolio of creative projects including logo design, web development, digital marketing, and more." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .portfolio-full { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .pf-card { background: white; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-light); transition: all .3s; }
+    .pf-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .pf-img { position: relative; overflow: hidden; aspect-ratio: 16/10; }
+    .pf-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .pf-card:hover .pf-img img { transform: scale(1.06); }
+    .pf-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,46,.8), transparent); display: flex; align-items: flex-end; padding: 1rem; opacity: 0; transition: opacity .3s; }
+    .pf-card:hover .pf-img-overlay { opacity: 1; }
+    .pf-body { padding: 1.5rem; }
+    .pf-cat { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--secondary); margin-bottom: .4rem; }
+    .pf-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--primary); margin-bottom: .4rem; }
+    .pf-desc { font-size: .9rem; color: var(--text-secondary); margin-bottom: 1rem; }
+    .pf-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .pf-tag { font-size: .75rem; padding: .25rem .7rem; background: var(--surface); border-radius: 100px; color: var(--text-secondary); font-weight: 500; }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 9999; align-items: center; justify-content: center; padding: 2rem; }
+    .lightbox.open { display: flex; flex-direction: column; }
+    .lightbox img { max-width: 900px; max-height: 70vh; width: 100%; object-fit: contain; border-radius: 12px; }
+    .lightbox-info { color: white; text-align: center; margin-top: 1.5rem; max-width: 600px; }
+    .lightbox-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: .5rem; }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="breadcrumb">
+    <a href="homepage.html"><i class="fas fa-home"></i> Home</a>
+    <i class="fas fa-chevron-right" style="font-size:.7rem;"></i>
+    <span>Portfolio</span>
+  </div>
+  <h1>Our Creative Portfolio</h1>
+  <p>Explore our diverse portfolio of successful projects that showcase our creativity, technical expertise, and passion for design.</p>
+</section>
+
+<!-- FILTER -->
+<div class="sticky-filter">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All Projects</button>
+    <button class="filter-btn" data-filter="creative">Creative Design</button>
+    <button class="filter-btn" data-filter="web">Web & Tech</button>
+    <button class="filter-btn" data-filter="media">Media</button>
+    <button class="filter-btn" data-filter="marketing">Marketing</button>
+  </div>
+</div>
+
+<!-- PORTFOLIO GRID -->
+<section class="section">
+  <div class="section-inner">
+    <div class="portfolio-full" id="portfolioGrid">
+
+      <div class="pf-card reveal" data-cat="creative">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=900','Brand Identity Design','Complete brand identity for tech startup including logo, colors, typography and guidelines.')">
+          <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Brand Identity Design" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Creative Design</div>
+          <div class="pf-title">Brand Identity Design</div>
+          <div class="pf-desc">Complete brand identity for tech startup including logo, color palette, typography and brand guidelines.</div>
+          <div class="pf-tags"><span class="pf-tag">Logo</span><span class="pf-tag">Branding</span><span class="pf-tag">Typography</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="web">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=900','E-commerce Website','Modern online store with payment integration and inventory management.')">
+          <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=600" alt="E-commerce Website" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Web Development</div>
+          <div class="pf-title">E-commerce Website</div>
+          <div class="pf-desc">Modern online store with payment integration, inventory management, and mobile-responsive design.</div>
+          <div class="pf-tags"><span class="pf-tag">Web Dev</span><span class="pf-tag">E-commerce</span><span class="pf-tag">UI/UX</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="web">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=900','Mobile App UI','Intuitive fitness tracking application with clean UI/UX design.')">
+          <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mobile App UI" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Mobile Design</div>
+          <div class="pf-title">Mobile App UI</div>
+          <div class="pf-desc">Intuitive fitness tracking application with clean UI/UX design optimized for iOS and Android.</div>
+          <div class="pf-tags"><span class="pf-tag">Mobile App</span><span class="pf-tag">UI/UX</span><span class="pf-tag">Prototype</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="marketing">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=900','Marketing Campaign','Social media campaign for restaurant chain resulting in 300% engagement increase.')">
+          <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Marketing Campaign" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Digital Marketing</div>
+          <div class="pf-title">Marketing Campaign</div>
+          <div class="pf-desc">Social media campaign for restaurant chain resulting in 300% engagement increase and boosted sales.</div>
+          <div class="pf-tags"><span class="pf-tag">Social Media</span><span class="pf-tag">Ads</span><span class="pf-tag">Strategy</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="creative">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=900','Print Materials','Corporate brochure and business cards for professional services firm.')">
+          <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Print Materials" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Creative Design</div>
+          <div class="pf-title">Print Materials</div>
+          <div class="pf-desc">Corporate brochure and business cards for a professional services firm in Lagos, Nigeria.</div>
+          <div class="pf-tags"><span class="pf-tag">Print</span><span class="pf-tag">Brochure</span><span class="pf-tag">Business Cards</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="media">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=900','Video Production','Corporate promotional video for a leading Nigerian real estate company.')">
+          <img src="https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Video Production" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Video Production</div>
+          <div class="pf-title">Corporate Promo Video</div>
+          <div class="pf-desc">Corporate promotional video for a leading Nigerian real estate company, including scripting and editing.</div>
+          <div class="pf-tags"><span class="pf-tag">Video</span><span class="pf-tag">Editing</span><span class="pf-tag">Motion Graphics</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="creative">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/762687/pexels-photo-762687.jpeg?auto=compress&cs=tinysrgb&w=900','Book Cover Design','Fiction novel cover design for self-published Nigerian author.')">
+          <img src="https://images.pexels.com/photos/762687/pexels-photo-762687.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Book Cover Design" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Creative Design</div>
+          <div class="pf-title">Book Cover Design</div>
+          <div class="pf-desc">Eye-catching book cover design for a self-published Nigerian fiction author's debut novel.</div>
+          <div class="pf-tags"><span class="pf-tag">Book Cover</span><span class="pf-tag">Illustration</span><span class="pf-tag">Typography</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="creative">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=900','Logo Collection','Various logo designs for businesses across different industries.')">
+          <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Logo Collection" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Creative Design</div>
+          <div class="pf-title">Logo Collection</div>
+          <div class="pf-desc">Various logo designs for businesses across different industries including tech, food, fashion and more.</div>
+          <div class="pf-tags"><span class="pf-tag">Logo</span><span class="pf-tag">Identity</span><span class="pf-tag">Vector</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="marketing">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3184632/pexels-photo-3184632.jpeg?auto=compress&cs=tinysrgb&w=900','Social Media Content','Monthly social media content creation and management for fintech startup.')">
+          <img src="https://images.pexels.com/photos/3184632/pexels-photo-3184632.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Social Media Content" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Social Media</div>
+          <div class="pf-title">Social Media Content</div>
+          <div class="pf-desc">Monthly social media content creation and management for a fast-growing fintech startup in Nigeria.</div>
+          <div class="pf-tags"><span class="pf-tag">Social Media</span><span class="pf-tag">Content</span><span class="pf-tag">Strategy</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="web">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3182765/pexels-photo-3182765.jpeg?auto=compress&cs=tinysrgb&w=900','Portfolio Website','Creative portfolio website for a professional photographer.')">
+          <img src="https://images.pexels.com/photos/3182765/pexels-photo-3182765.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Portfolio Website" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Web Development</div>
+          <div class="pf-title">Portfolio Website</div>
+          <div class="pf-desc">Creative and elegant portfolio website for a professional photographer showcasing their work beautifully.</div>
+          <div class="pf-tags"><span class="pf-tag">Web Dev</span><span class="pf-tag">Gallery</span><span class="pf-tag">CMS</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="media">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=900','Photography Session','Product photography session for a local clothing brand.')">
+          <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Photography Session" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Photography</div>
+          <div class="pf-title">Product Photography</div>
+          <div class="pf-desc">Professional product photography session for a local clothing brand seeking an online presence boost.</div>
+          <div class="pf-tags"><span class="pf-tag">Photography</span><span class="pf-tag">Product</span><span class="pf-tag">Editing</span></div>
+        </div>
+      </div>
+
+      <div class="pf-card reveal" data-cat="creative">
+        <div class="pf-img" onclick="openLightbox('https://images.pexels.com/photos/590020/pexels-photo-590020.jpeg?auto=compress&cs=tinysrgb&w=900','Event Flyer Design','Eye-catching event flyer designs for concerts and community events.')">
+          <img src="https://images.pexels.com/photos/590020/pexels-photo-590020.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Event Flyer Design" />
+          <div class="pf-img-overlay">
+            <span style="color:white;font-size:.85rem;"><i class="fas fa-expand-alt"></i> View Fullscreen</span>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div class="pf-cat">Creative Design</div>
+          <div class="pf-title">Event Flyer Design</div>
+          <div class="pf-desc">Eye-catching event flyer and banner designs for concerts, community events, and business promotions.</div>
+          <div class="pf-tags"><span class="pf-tag">Flyer</span><span class="pf-tag">Event</span><span class="pf-tag">Print</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Have a Project in Mind?</h2>
+  <p>Let's bring your vision to life. Contact us today and get a custom quote for your project.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn-primary"><i class="fas fa-rocket"></i> Start Your Project</a>
+    <a href="services.html" class="btn-outline"><i class="fas fa-list"></i> View Services & Pricing</a>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img src="" id="lightboxImg" alt="" />
+  <div class="lightbox-info">
+    <h3 id="lightboxTitle" style="font-family:'Playfair Display',serif;margin-bottom:.5rem;"></h3>
+    <p id="lightboxDesc" style="color:rgba(255,255,255,.7);font-size:.9rem;"></p>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="components.js"></script>
+<script>
+  initNav('portfolio');
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.pf-card').forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? 'block' : 'none';
+      });
+    });
+  });
+
+  function openLightbox(src, title, desc) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxTitle').textContent = title;
+    document.getElementById('lightboxDesc').textContent = desc;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox(); });
+</script>
+</body>
+</html>
